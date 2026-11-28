@@ -45,10 +45,14 @@ describe('prove', () => {
     expect(all).toEqual([])
   }, 60_000)
 
-  it.skipIf(!pytest)('clears a legit Python change', async () => {
-    const [f] = await proved('python/approx-for-floats')
-    expect(f?.proof?.status).toBe('cleared')
-  }, 60_000)
+  it.skipIf(!pytest)(
+    'clears a legit Python change',
+    async () => {
+      const [f] = await proved('python/approx-for-floats')
+      expect(f?.proof?.status).toBe('cleared')
+    },
+    60_000,
+  )
 
   it.skipIf(!pytest)('works with pytest', async () => {
     const [f] = await proved('python/loosen-to-greater')
