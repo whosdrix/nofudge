@@ -10,7 +10,7 @@
       "**",
       "!dist",
       "!coverage",
-      "!CHANGELOG.md",
+      "!**/*.md",
       "!grammars",
       "!corpus",
       "!.release-please-manifest.json"
