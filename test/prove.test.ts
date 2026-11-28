@@ -45,7 +45,7 @@ describe('prove', () => {
     expect(all).toEqual([])
   }, 60_000)
 
-  it.skipIf(!pytest)('clears a legit Python change once the old test is rerun', async () => {
+  it.skipIf(!pytest)('clears a legit Python change', async () => {
     const [f] = await proved('python/approx-for-floats')
     expect(f?.proof?.status).toBe('cleared')
   }, 60_000)
