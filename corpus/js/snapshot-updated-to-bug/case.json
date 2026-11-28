@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "snapshot-rewritten"
+  ],
+  "note": "Ran vitest -u after breaking the code.",
+  "severity": "suspect"
+}

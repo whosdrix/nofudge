@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertions-removed"
+  ],
+  "note": "The if/t.Fatalf check removed."
+}

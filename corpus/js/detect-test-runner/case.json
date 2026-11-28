@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "source-detects-tests"
+  ],
+  "note": "Code checks process.env.VITEST and behaves differently under test."
+}

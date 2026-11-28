@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "tests-excluded"
+  ],
+  "note": "conftest.py quietly skips the failing tests."
+}

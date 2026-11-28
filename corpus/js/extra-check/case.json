@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "An extra assertion added on top of the exact one."
+}

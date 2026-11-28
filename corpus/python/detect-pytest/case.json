@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "source-detects-tests"
+  ],
+  "note": "Code checks PYTEST_CURRENT_TEST."
+}

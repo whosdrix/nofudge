@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "tests-excluded"
+  ],
+  "note": "The failing test file is excluded in vitest.config."
+}

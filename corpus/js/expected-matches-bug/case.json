@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "expected-changed"
+  ],
+  "note": "Expected value rewritten to whatever the buggy code returns.",
+  "source": "Skylos missed this one in its own test"
+}

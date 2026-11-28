@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "assertEqual loosened to assertTrue."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "hardcoded-test-value"
+  ],
+  "note": "parse_port special-cases the test input."
+}

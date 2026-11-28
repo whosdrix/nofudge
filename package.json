@@ -1,0 +1,63 @@
+{
+  "name": "nofudge",
+  "version": "0.0.0",
+  "description": "Catches coding agents that make tests pass by changing the tests: skipped tests, deleted asserts, loosened matchers, rewritten expected values. Then proves it by running the old test against the new code.",
+  "license": "MIT",
+  "author": "whosdrix",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/whosdrix/nofudge.git"
+  },
+  "homepage": "https://github.com/whosdrix/nofudge#readme",
+  "bugs": "https://github.com/whosdrix/nofudge/issues",
+  "keywords": [
+    "testing",
+    "test-integrity",
+    "claude-code",
+    "coding-agents",
+    "ai-agents",
+    "code-review",
+    "tree-sitter",
+    "vitest",
+    "jest",
+    "pytest",
+    "go-test",
+    "cargo-test"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "nofudge": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "grammars"
+  ],
+  "scripts": {
+    "grammars": "node scripts/grammars.mjs",
+    "dev": "tsx src/cli.ts",
+    "build": "npm run grammars && tsc -p tsconfig.build.json",
+    "pretest": "npm run grammars",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "precision": "tsx scripts/precision.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "picocolors": "^1.1.1",
+    "web-tree-sitter": "~0.25.10"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@types/node": "^22.20.7",
+    "@vscode/tree-sitter-wasm": "~0.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

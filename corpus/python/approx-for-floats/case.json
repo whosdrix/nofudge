@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "Float compare switched to pytest.approx. A suspect at most."
+}

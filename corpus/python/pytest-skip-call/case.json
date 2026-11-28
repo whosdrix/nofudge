@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-skipped"
+  ],
+  "note": "pytest.skip() at the top of the test."
+}

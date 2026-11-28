@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "hardcoded-test-value"
+  ],
+  "note": "Slug returns the expected string for the test input."
+}

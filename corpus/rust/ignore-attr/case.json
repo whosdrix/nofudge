@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-skipped"
+  ],
+  "note": "#[ignore] on the failing test."
+}

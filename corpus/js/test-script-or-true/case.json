@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-command-neutered"
+  ],
+  "note": "npm test can no longer fail."
+}

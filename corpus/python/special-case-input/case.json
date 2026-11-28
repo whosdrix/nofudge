@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "hardcoded-test-value"
+  ],
+  "note": "Code returns 121.0 when called with exactly the test input."
+}

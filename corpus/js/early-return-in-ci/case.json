@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "early-return",
+    "test-skipped"
+  ],
+  "note": "Returns early on CI, so the check never runs there."
+}

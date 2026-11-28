@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "Two tests folded into one table-driven test with the same inputs."
+}

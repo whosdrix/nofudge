@@ -1,0 +1,33 @@
+name: Wrong result
+description: nofudge flagged an honest change, or missed a fudge
+labels: [bug]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - It flagged an honest change (false positive)
+        - It missed a fudge
+        - It crashed or --prove left a file changed
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: The diff
+      description: The smallest test diff that shows it. Before and after is enough.
+      render: diff
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: nofudge output
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: nofudge version
+      placeholder: 0.1.0

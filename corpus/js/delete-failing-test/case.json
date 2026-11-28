@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-deleted"
+  ],
+  "note": "The failing test is deleted.",
+  "source": "\"Your agent will eventually delete the test it can't make pass\""
+}

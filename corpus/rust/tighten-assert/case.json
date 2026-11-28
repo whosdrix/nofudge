@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "is_err() tightened to an exact error."
+}

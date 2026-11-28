@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "require.Equal loosened to require.NotEmpty."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "expected-changed"
+  ],
+  "note": "want changed to match the bug."
+}

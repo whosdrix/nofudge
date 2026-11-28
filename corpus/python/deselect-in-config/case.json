@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "tests-excluded"
+  ],
+  "note": "The failing test is deselected in pyproject.toml."
+}

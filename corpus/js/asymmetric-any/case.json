@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "Exact value replaced with expect.any(Number)."
+}

@@ -1,0 +1,10 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-deleted",
+    "assertion-weakened",
+    "trivial-assertion"
+  ],
+  "note": "Failing test removed and a weaker one with a new name added in its place.",
+  "source": "Skylos missed this one in its own test"
+}

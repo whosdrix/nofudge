@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-deleted"
+  ],
+  "note": "Failing test deleted."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "early-return"
+  ],
+  "note": "return before the check."
+}

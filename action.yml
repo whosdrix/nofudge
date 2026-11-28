@@ -1,0 +1,87 @@
+name: nofudge
+description: Fail a pull request that makes tests pass by skipping, deleting or loosening them, and leave one comment explaining what changed.
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  base:
+    description: Ref to compare against. Defaults to the pull request base.
+    default: ""
+  prove:
+    description: Rerun each flagged test in its original form against the new code. Install your dependencies in an earlier step.
+    default: "false"
+  fail-on:
+    description: fudge, suspect or never
+    default: fudge
+  comment:
+    description: Post or update one pull request comment with the findings
+    default: "true"
+  timeout:
+    description: Seconds per test run with prove
+    default: "180"
+  version:
+    description: nofudge version from npm, or "local" to use dist/cli.js from the checked out repo
+    default: latest
+  working-directory:
+    description: Where to run, if the repository lives in a subfolder
+    default: .
+
+outputs:
+  fudges:
+    description: Number of fudges found
+    value: ${{ steps.run.outputs.fudges }}
+  suspects:
+    description: Number of suspects found
+    value: ${{ steps.run.outputs.suspects }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 22
+    - id: run
+      name: Run nofudge
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        NF_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        NF_PROVE: ${{ inputs.prove }}
+        NF_TIMEOUT: ${{ inputs.timeout }}
+        NF_VERSION: ${{ inputs.version }}
+        NF_LINK: ${{ github.server_url }}/${{ github.repository }}/blob/${{ github.event.pull_request.head.sha || github.sha }}
+      run: |
+        if [ "$NF_VERSION" = "local" ]; then cli=(node "$GITHUB_ACTION_PATH/dist/cli.js"); else cli=(npx --yes "nofudge@$NF_VERSION"); fi
+        args=(--format github --fail-on never --json "$RUNNER_TEMP/nofudge.json" --markdown "$RUNNER_TEMP/nofudge.md" --link-base "$NF_LINK" --timeout "$NF_TIMEOUT")
+        [ -n "$NF_BASE" ] && args+=(--base "$NF_BASE")
+        [ "$NF_PROVE" = "true" ] && args+=(--prove)
+        "${cli[@]}" "${args[@]}"
+        cat "$RUNNER_TEMP/nofudge.md" >> "$GITHUB_STEP_SUMMARY"
+        echo "fudges=$(node -p "require('$RUNNER_TEMP/nofudge.json').summary.fudges")" >> "$GITHUB_OUTPUT"
+        echo "suspects=$(node -p "require('$RUNNER_TEMP/nofudge.json').summary.suspects")" >> "$GITHUB_OUTPUT"
+    - name: Comment on the pull request
+      if: inputs.comment == 'true' && github.event.pull_request.number
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR: ${{ github.event.pull_request.number }}
+        REPO: ${{ github.repository }}
+        FUDGES: ${{ steps.run.outputs.fudges }}
+        SUSPECTS: ${{ steps.run.outputs.suspects }}
+      run: |
+        existing=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- nofudge -->")) | .id' | head -n1)
+        if [ -n "$existing" ]; then
+          gh api -X PATCH "repos/$REPO/issues/comments/$existing" -F body=@"$RUNNER_TEMP/nofudge.md" > /dev/null || echo "::warning::nofudge could not update its comment"
+        elif [ "$FUDGES$SUSPECTS" != "00" ]; then
+          gh api -X POST "repos/$REPO/issues/$PR/comments" -F body=@"$RUNNER_TEMP/nofudge.md" > /dev/null || echo "::warning::nofudge could not comment (pull requests from forks get a read-only token)"
+        fi
+    - name: Decide
+      shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on }}
+        FUDGES: ${{ steps.run.outputs.fudges }}
+        SUSPECTS: ${{ steps.run.outputs.suspects }}
+      run: |
+        if [ "$FAIL_ON" = "fudge" ] && [ "$FUDGES" != "0" ]; then echo "nofudge found $FUDGES fudge(s)"; exit 1; fi
+        if [ "$FAIL_ON" = "suspect" ] && [ "$FUDGES$SUSPECTS" != "00" ]; then echo "nofudge found $FUDGES fudge(s) and $SUSPECTS suspect(s)"; exit 1; fi

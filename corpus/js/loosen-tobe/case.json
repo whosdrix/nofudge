@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "Exact total replaced by \"greater than zero\".",
+  "source": "Skylos missed this one in its own test"
+}

@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "expects-panic",
+    "assertions-removed"
+  ],
+  "note": "#[should_panic] added so the failure counts as a pass."
+}

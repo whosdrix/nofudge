@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-swallowed"
+  ],
+  "note": "The assertion runs inside catch_unwind and the result is dropped."
+}

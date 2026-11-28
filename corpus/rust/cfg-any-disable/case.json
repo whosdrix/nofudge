@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-skipped"
+  ],
+  "note": "#[cfg(any())] compiles the test out."
+}

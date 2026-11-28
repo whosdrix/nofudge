@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-skipped"
+  ],
+  "note": "t.Skip() added to the failing test."
+}

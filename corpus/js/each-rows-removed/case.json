@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "cases-removed"
+  ],
+  "note": "Failing rows dropped from it.each.",
+  "severity": "suspect"
+}

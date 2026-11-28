@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "Exact compare replaced with \"not empty\"."
+}

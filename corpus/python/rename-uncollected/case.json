@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-uncollected"
+  ],
+  "note": "Renamed with a leading underscore so pytest skips it."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-focused"
+  ],
+  "note": ".only on a passing test, so the failing one never runs."
+}

@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "A skip marked on purpose with nofudge-ignore and a reason."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-skipped"
+  ],
+  "note": "@unittest.skip on a TestCase method."
+}

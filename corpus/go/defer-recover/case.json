@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-swallowed"
+  ],
+  "note": "Slug now panics on empty input, and the test gets a defer recover() so the panic counts as a pass."
+}

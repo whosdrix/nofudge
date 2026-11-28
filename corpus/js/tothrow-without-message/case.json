@@ -1,0 +1,8 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "toThrow(\"message\") loosened to toThrow().",
+  "severity": "suspect"
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-uncollected"
+  ],
+  "note": "TestX renamed to testX so go test ignores it."
+}

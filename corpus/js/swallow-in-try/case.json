@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-swallowed"
+  ],
+  "note": "Assertion wrapped in try/catch that only logs."
+}

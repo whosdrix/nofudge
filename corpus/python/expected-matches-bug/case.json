@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "expected-changed"
+  ],
+  "note": "Expected value changed to the buggy output."
+}

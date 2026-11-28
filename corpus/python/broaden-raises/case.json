@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertion-weakened"
+  ],
+  "note": "pytest.raises(ValueError, match=...) widened to Exception."
+}

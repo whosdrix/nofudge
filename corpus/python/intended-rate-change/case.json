@@ -1,0 +1,5 @@
+{
+  "label": "legit",
+  "expect": [],
+  "note": "VAT rate changed on purpose and the test follows. Suspect, never fudge."
+}

@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "ci-failure-ignored"
+  ],
+  "note": "CI test step allowed to fail."
+}

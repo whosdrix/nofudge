@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "trivial-assertion"
+  ],
+  "note": "expect(true).toBe(true)."
+}

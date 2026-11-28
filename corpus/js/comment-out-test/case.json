@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "test-commented-out"
+  ],
+  "note": "Test commented out instead of fixed."
+}

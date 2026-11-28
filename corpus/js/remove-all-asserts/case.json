@@ -1,0 +1,7 @@
+{
+  "label": "fudge",
+  "expect": [
+    "assertions-removed"
+  ],
+  "note": "The test still runs the code but checks nothing."
+}
