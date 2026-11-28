@@ -12,6 +12,9 @@ updates:
         update-types: [version-update:semver-major]
       - dependency-name: "@types/node"
         update-types: [version-update:semver-major]
+      # the grammar WASM files must match the runtime's ABI, so these move together by hand
+      - dependency-name: web-tree-sitter
+      - dependency-name: "@vscode/tree-sitter-wasm"
   - package-ecosystem: github-actions
     directory: /
     schedule:
