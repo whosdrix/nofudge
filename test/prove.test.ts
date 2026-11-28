@@ -8,6 +8,7 @@ import { loadCorpus } from './corpus.js'
 import { makeRepo } from './repo.js'
 
 const has = (cmd: string, args: string[]) => spawnSync(cmd, args, { stdio: 'ignore' }).status === 0
+const pytest = has('python3', ['-m', 'pytest', '--version'])
 const corpus = new Map(loadCorpus().map((c) => [c.id, c]))
 
 async function proved(id: string) {
@@ -42,11 +43,14 @@ describe('prove', () => {
   it('clears a legit change that only looks suspicious', async () => {
     const all = await proved('js/same-strength-matcher')
     expect(all).toEqual([])
+  }, 60_000)
+
+  it.skipIf(!pytest)('clears a legit Python change once the old test is rerun', async () => {
     const [f] = await proved('python/approx-for-floats')
     expect(f?.proof?.status).toBe('cleared')
   }, 60_000)
 
-  it.skipIf(!has('python3', ['-m', 'pytest', '--version']))('works with pytest', async () => {
+  it.skipIf(!pytest)('works with pytest', async () => {
     const [f] = await proved('python/loosen-to-greater')
     expect(f?.proof?.status).toBe('proven')
   })
