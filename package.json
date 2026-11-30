@@ -1,6 +1,6 @@
 {
   "name": "nofudge",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Catches coding agents that make tests pass by changing the tests: skipped tests, deleted asserts, loosened matchers, rewritten expected values. Then proves it by running the old test against the new code.",
   "license": "MIT",
   "author": "whosdrix",
